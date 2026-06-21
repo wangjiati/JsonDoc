@@ -1,0 +1,21 @@
+JsonDoc 目标：把 JSON 文档渲染为类似文档编辑器的可读视图，并允许用户在文档界面中编辑 JSON。
+
+核心规则：
+- 字符串、数字、布尔、null：key 渲染为标题，value 渲染为正文。
+- 原始值数组：渲染为列表。
+- 对象数组：渲染为表格。
+- 嵌套对象：每一层 key 渲染为标题，深度超过 10 后不再继续区分标题样式。
+- `::img`：图片对象，content 为 base64，支持 mime、ext、name、description、displayScale、align。
+- `::file`：附件对象，content 为 base64，支持 mime、ext、name、description。
+- `::html`：HTML 对象，用于增强表达能力，渲染前必须清理危险标签和属性。
+- `::code`：代码对象，支持 language、content、description。
+
+短期明确不做：
+- 富文本编辑器。
+- PDF、DOCX、HTML 等文档格式导出。
+- 表格内嵌套对象的完整结构编辑。
+
+当前重点：
+- 保持源码 JSON 与文档视图双向同步。
+- 完善结构编辑、特殊对象属性编辑和离线单页体验。
+- 使用 CodeMirror 统一源码、代码和 HTML 源码编辑体验。

@@ -1,0 +1,29 @@
+{
+  "status": "success",
+  "code": 200,
+  "message": "Request processed successfully",
+  "timestamp": "2025-01-01T12:00:00Z",
+  "data": {
+    "user": {
+      "id": "USER12345",
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "profile": {
+        "age": 30,
+        "gender": "male",
+        "joinedAt": "2024-01-01T00:00:00Z"
+      },
+      "roles": ["user", "subscriber"]
+    }
+  },
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 5,
+    "totalItems": 45,
+    "itemsPerPage": 10
+  },
+  "meta": {
+    "requestId": "REQ-789012",
+    "version": "1.0.0"
+  }
+}

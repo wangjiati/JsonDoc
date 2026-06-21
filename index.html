@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JsonDoc</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <nav class="actions menubar" aria-label="主菜单">
+          <details class="menu">
+            <summary>文件</summary>
+            <div class="menu-panel">
+              <button id="importButton" type="button">打开</button>
+              <button id="newDocumentButton" type="button">新建</button>
+              <button id="downloadButton" type="button">保存</button>
+              <button id="loadExampleButton" type="button">加载示例</button>
+            </div>
+          </details>
+
+          <details class="menu">
+            <summary>编辑</summary>
+            <div class="menu-panel">
+              <button id="undoButton" type="button">撤销</button>
+              <button id="redoButton" type="button">重做</button>
+              <button id="formatButton" type="button">格式化源码</button>
+              <button id="copyButton" type="button">复制 JSON</button>
+              <button id="pasteJsonBelowButton" type="button">粘贴 JSON 为下方对象</button>
+            </div>
+          </details>
+
+          <details class="menu wide-menu">
+            <summary>搜索</summary>
+            <div class="menu-panel">
+              <input id="searchInput" type="search" placeholder="搜索文档" />
+              <div class="menu-row">
+                <button id="prevMatchButton" type="button" title="上一个匹配">上一个</button>
+                <button id="nextMatchButton" type="button" title="下一个匹配">下一个</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="menu">
+            <summary>视图</summary>
+            <div class="menu-panel">
+              <label class="toolbar-toggle">
+                <input id="showTypeToggle" type="checkbox" checked />
+                <span>显示类型</span>
+              </label>
+              <label class="toolbar-toggle">
+                <input id="indentToggle" type="checkbox" />
+                <span>缩进</span>
+              </label>
+              <label class="toolbar-toggle">
+                <input id="sourceCollapsedToggle" type="checkbox" />
+                <span>收起源码</span>
+              </label>
+              <button id="expandAllButton" type="button" title="全部展开">全部展开</button>
+              <button id="collapseAllButton" type="button" title="全部收起">全部收起</button>
+              <button id="openInspectorButton" type="button">属性窗口</button>
+            </div>
+          </details>
+
+          <details class="menu">
+            <summary>帮助</summary>
+            <div class="menu-panel menu-help">
+              <strong>JsonDoc</strong>
+              <span>离线 JSON 文档编辑器</span>
+              <div class="menu-help-shortcuts">
+                <div class="menu-help-title">键盘快捷键</div>
+                <div class="menu-help-row"><span>撤销</span><kbd>Ctrl+Z</kbd></div>
+                <div class="menu-help-row"><span>重做</span><kbd>Ctrl+Y</kbd></div>
+                <div class="menu-help-row"><span>保存</span><kbd>Ctrl+S</kbd></div>
+                <div class="menu-help-row"><span>搜索</span><kbd>Ctrl+F</kbd></div>
+                <div class="menu-help-row"><span>斜杠命令</span><kbd>/</kbd></div>
+              </div>
+              <div class="menu-help-shortcuts">
+                <div class="menu-help-title">斜杠命令（在空行输入）</div>
+                <div class="menu-help-row"><span>文本</span><kbd>/txt</kbd></div>
+                <div class="menu-help-row"><span>列表</span><kbd>/ul</kbd></div>
+                <div class="menu-help-row"><span>表格</span><kbd>/tbl</kbd></div>
+                <div class="menu-help-row"><span>对象</span><kbd>/obj</kbd></div>
+                <div class="menu-help-row"><span>图片</span><kbd>/img</kbd></div>
+                <div class="menu-help-row"><span>附件</span><kbd>/file</kbd></div>
+                <div class="menu-help-row"><span>HTML</span><kbd>/html</kbd></div>
+                <div class="menu-help-row"><span>代码</span><kbd>/code</kbd></div>
+              </div>
+            </div>
+          </details>
+
+          <input id="importInput" class="visually-hidden" type="file" accept=".json,application/json" />
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <div class="mobile-view-tabs" aria-label="移动端视图切换">
+          <button id="showDocumentViewButton" class="is-active" type="button">文档</button>
+          <button id="showSourceViewButton" type="button">源码</button>
+        </div>
+
+        <section class="pane outline-pane" aria-label="文档大纲">
+          <div class="pane-header">
+            <h2>大纲</h2>
+            <span id="outlineStatus" class="status">0 项</span>
+          </div>
+          <nav id="outlineView" class="outline-view" aria-label="文档标题"></nav>
+        </section>
+
+        <section class="pane document-pane" aria-label="文档编辑区">
+          <div class="pane-header">
+            <h2>文档</h2>
+            <span id="nodeCount" class="status">0 个节点</span>
+          </div>
+          <article id="documentView" class="document-page"></article>
+        </section>
+
+        <div
+          id="sourceResizeHandle"
+          class="source-resizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="调整源码宽度"
+        ></div>
+
+        <section class="pane source-pane" aria-label="JSON 源码">
+          <div class="pane-header">
+            <div class="source-title">
+              <h2>源码</h2>
+              <span id="sourceStatus" class="status">未修改</span>
+            </div>
+          </div>
+          <div id="jsonEditor" class="source-editor"></div>
+          <textarea id="jsonInput" class="visually-hidden" spellcheck="false"></textarea>
+          <p id="parseError" class="error" role="alert"></p>
+        </section>
+      </main>
+
+      <footer class="statusbar" aria-label="状态栏">
+        <span id="statusType">类型: -</span>
+        <span id="statusPath">路径: -</span>
+        <span class="status-spacer" aria-hidden="true"></span>
+        <span id="statusNodes">节点: 0</span>
+        <span id="statusValidation">校验: 0</span>
+        <span id="statusSource">源码: 未修改</span>
+      </footer>
+
+      <div id="contextMenu" class="context-menu" hidden></div>
+
+      <div id="confirmDialog" class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmDialogTitle" hidden>
+        <div class="confirm-dialog-panel">
+          <h2 id="confirmDialogTitle">确认操作</h2>
+          <p id="confirmDialogMessage">确定继续？</p>
+          <div class="confirm-dialog-actions">
+            <button id="confirmCancelButton" type="button">取消</button>
+            <button id="confirmOkButton" class="danger-button" type="button">确认</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <aside id="inspectorWindow" class="floating-inspector" aria-label="属性窗口">
+        <div id="inspectorHandle" class="floating-inspector-header">
+          <h2>属性</h2>
+          <div class="floating-inspector-actions">
+            <button id="minimizeInspectorButton" type="button" title="最小化">-</button>
+            <button id="closeInspectorButton" type="button" title="关闭">x</button>
+          </div>
+        </div>
+        <div id="inspector" class="inspector-empty">选择文档元素查看属性</div>
+      </aside>
+    </div>
+    <script type="module" src="./build/app.js"></script>
+  </body>
+</html>

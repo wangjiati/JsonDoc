@@ -1,0 +1,14 @@
+{
+  "user": {
+    "name": "John Doe",
+    "profile": {
+      "age": 30,
+      "gender": "male",
+      "address": {
+        "street": "123 Main St",
+        "city": "New York",
+        "country": "USA"
+      }
+    }
+  }
+}

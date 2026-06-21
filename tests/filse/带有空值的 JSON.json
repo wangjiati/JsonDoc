@@ -1,0 +1,9 @@
+{
+  "emptyString": "",
+  "nullValue": null,
+  "emptyArray": [],
+  "emptyObject": {},
+  "zeroNumber": 0,
+  "zeroDecimal": 0.0,
+  "falseBoolean": false
+}

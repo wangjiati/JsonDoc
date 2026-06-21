@@ -1,0 +1,78 @@
+{
+  "company": {
+    "name": "Tech Corp",
+    "founded": 2000,
+    "industry": "Technology",
+    "location": {
+      "country": "USA",
+      "city": "San Francisco",
+      "coordinates": {
+        "lat": 37.7749,
+        "lng": -122.4194
+      }
+    },
+    "departments": [
+      {
+        "name": "Engineering",
+        "head": "Alice Smith",
+        "employees": [
+          {
+            "id": "EMP001",
+            "name": "Bob Johnson",
+            "position": "Software Engineer",
+            "skills": ["JavaScript", "Python", "React"]
+          },
+          {
+            "id": "EMP002",
+            "name": "Charlie Davis",
+            "position": "Backend Developer",
+            "skills": ["Go", "Node.js", "PostgreSQL"]
+          }
+        ],
+        "projects": [
+          {
+            "name": "Project Alpha",
+            "status": "active",
+            "deadline": "2025-06-01"
+          },
+          {
+            "name": "Project Beta",
+            "status": "planning",
+            "deadline": "2025-09-01"
+          }
+        ]
+      },
+      {
+        "name": "Marketing",
+        "head": "Diana Evans",
+        "employees": [
+          {
+            "id": "EMP003",
+            "name": "Ethan Wilson",
+            "position": "Marketing Manager",
+            "skills": ["Digital Marketing", "SEO", "Social Media"]
+          }
+        ],
+        "projects": [
+          {
+            "name": "Campaign X",
+            "status": "active",
+            "deadline": "2025-05-15"
+          }
+        ]
+      }
+    ],
+    "financials": {
+      "revenue": 1000000000,
+      "profit": 150000000,
+      "expenses": 850000000,
+      "quarters": [
+        { "quarter": 1, "revenue": 240000000, "profit": 35000000 },
+        { "quarter": 2, "revenue": 250000000, "profit": 40000000 },
+        { "quarter": 3, "revenue": 260000000, "profit": 45000000 },
+        { "quarter": 4, "revenue": 250000000, "profit": 30000000 }
+      ]
+    },
+    "tags": ["tech", "innovation", "growth"]
+  }
+}

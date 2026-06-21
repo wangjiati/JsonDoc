@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "San Francisco",
+        "population": 873965,
+        "cityClass": "major"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4194, 37.7749]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New York City",
+        "population": 8804190,
+        "cityClass": "major"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.006, 40.7128]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Los Angeles",
+        "population": 3898747,
+        "cityClass": "major"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-118.2437, 34.0522]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "California",
+        "state": "CA"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-124.48201944037265, 40.440630133689096],
+            [-124.38966410701322, 37.18018892607658],
+            [-122.2344979653738, 36.99742992327278],
+            [-114.13122416650424, 32.534136409845824],
+            [-114.6399218947989, 40.39573804578282],
+            [-124.48201944037265, 40.440630133689096]
+          ]
+        ]
+      }
+    }
+  ]
+}

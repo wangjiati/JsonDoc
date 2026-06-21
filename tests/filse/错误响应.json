@@ -1,0 +1,18 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid input parameters",
+    "details": [
+      {
+        "field": "email",
+        "message": "Email format is invalid"
+      },
+      {
+        "field": "password",
+        "message": "Password must be at least 8 characters"
+      }
+    ]
+  },
+  "timestamp": "2024-01-01T12:00:00Z",
+  "requestId": "req_123456789"
+}

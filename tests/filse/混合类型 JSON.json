@@ -1,0 +1,22 @@
+{
+  "name": "Product Catalog",
+  "version": 1.0,
+  "isActive": true,
+  "products": [
+    {
+      "id": "P001",
+      "name": "Laptop",
+      "price": 999.99,
+      "inStock": 10,
+      "tags": ["electronics", "computers"]
+    },
+    {
+      "id": "P002",
+      "name": "Smartphone",
+      "price": 599.99,
+      "inStock": 25,
+      "tags": ["electronics", "mobile"]
+    }
+  ],
+  "lastUpdated": "2025-01-01T12:00:00Z"
+}
